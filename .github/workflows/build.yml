@@ -59,8 +59,15 @@ jobs:
             fi
           done
 
+      - name: Android-Projektstruktur prüfen
+        run: |
+          test -f PianoFlow/settings.gradle.kts
+          test -f PianoFlow/app/build.gradle.kts
+          echo "Android-Projekt gefunden"
+          cat PianoFlow/settings.gradle.kts
+
       - name: APK bauen
-        run: gradle -p PianoFlow :app:assembleDebug
+        run: gradle -p "$GITHUB_WORKSPACE/PianoFlow" :app:assembleDebug
 
       - name: APK hochladen
         uses: actions/upload-artifact@v4
